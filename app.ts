@@ -1,4 +1,3 @@
-import * as appInsights from "applicationinsights";
 import express from "express";
 import hbs from "hbs";
 import NodeCache from "node-cache";
@@ -9,15 +8,6 @@ import { sk } from "date-fns/locale";
 import { formatDistance, parse, isValid } from "date-fns";
 
 const config: IConfig = new Config();
-if (config.appInsightsConnectionString) {
-    appInsights
-        .setup(config.appInsightsConnectionString)
-        .setAutoCollectConsole(true, true)
-        .setDistributedTracingMode(
-            appInsights.DistributedTracingModes.AI_AND_W3C,
-        )
-        .start();
-}
 
 console.debug("Initializing...");
 const cache = new NodeCache({

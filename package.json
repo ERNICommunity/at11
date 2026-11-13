@@ -30,7 +30,7 @@
         "build": "tsc",
         "prestart": "npm run build",
         "start": "node --env-file-if-exists=.env dist/app.js",
-        "start:prod": "node dist/app.js",
+        "start:prod": "node --import ./dist/telemetry.js dist/app.js",
         "lint": "eslint .",
         "test": "mocha ./dist/test --exit",
         "format:check": "prettier . --check"
