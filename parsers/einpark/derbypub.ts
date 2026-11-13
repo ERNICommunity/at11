@@ -6,8 +6,7 @@ import { format } from "date-fns";
 import { sk } from "date-fns/locale";
 
 export class DerbyPub implements IParser {
-    public readonly urlFactory = () =>
-        "https://www.derbypub.sk/menu/obedove-menu";
+    public readonly urlFactory = () => "https://derbypub.sk/#obedove-menu";
 
     public parse(html: string, date: Date): Promise<IMenuItem[]> {
         const $ = load(html);
